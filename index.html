@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestro Calendario❤️‍🩹</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff3ea;--bg2:#ffe0e4;--card:#fffaf6;--ink:#4a2530;--soft:#8a5a66;
+  --rose:#c9475f;--wine:#8e2a45;--gold:#d9a441;--gold2:#f6dc8e;--line:#f0cfd2;
+  --shadow:0 8px 24px rgba(142,42,69,.15);--locked:#e9d8d8;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg1:#2a1620;--bg2:#3d1b2b;--card:#3a2029;--ink:#fbe9e4;--soft:#d9aeb6;
+  --rose:#ee7d93;--wine:#ffb3c1;--gold:#e8b855;--gold2:#8a6a22;--line:#5c3040;
+  --shadow:0 8px 24px rgba(0,0,0,.4);--locked:#4a2f3a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;line-height:1.55}
+header{text-align:center;padding:32px 16px 8px;max-width:760px;margin:0 auto}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,6vw,3.2rem);margin:0;color:var(--wine);line-height:1.15}
+.sub{font-style:italic;color:var(--soft);font-family:'Playfair Display',Georgia,serif;font-size:clamp(1rem,3vw,1.25rem);margin:8px 0 18px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px;margin:0 auto 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px;transition:width .6s}
+#count{font-weight:700}
+#notice{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:99px;font-size:.92rem;background:var(--card);box-shadow:var(--shadow);color:var(--soft)}
+#notice.hot{color:#fff;background:linear-gradient(90deg,var(--rose),var(--wine));animation:pulse 2s infinite}
+main{max-width:960px;margin:0 auto;padding:20px 14px 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
+.door{position:relative;aspect-ratio:1/1.1;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font:inherit;transition:transform .25s,box-shadow .25s}
+.door:hover{transform:translateY(-3px) rotate(-1deg)}
+.door .num{font-family:'Playfair Display',Georgia,serif;font-size:2rem;font-weight:700;color:var(--wine);line-height:1}
+.door .mon{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
+.door .ico{font-size:1.3rem;margin-top:4px}
+.door.locked{background:var(--locked);opacity:.75;box-shadow:none}
+.door.locked .num{color:var(--soft)}
+.door.ready{border-color:var(--gold);background:linear-gradient(145deg,var(--card),var(--gold2));animation:glow 2.2s infinite}
+.door.ready::after{content:"¡Lista!";position:absolute;top:-9px;right:-6px;background:var(--rose);color:#fff;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px}
+.door.open{background:var(--card);border-style:dashed}
+.door.open .ico{filter:none}
+.door.special{border-color:var(--gold)}
+.door.special .num{color:var(--gold)}
+.door.shake{animation:shake .45s}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(217,164,65,.55),var(--shadow)}50%{box-shadow:0 0 0 9px rgba(217,164,65,0),var(--shadow)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#ov{position:fixed;inset:0;background:rgba(60,15,30,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:20;perspective:1200px}
+#ov.show{display:flex}
+.card{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--card);border-radius:26px;padding:26px 22px 22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);animation:unfold .55s cubic-bezier(.2,.9,.3,1.2);transform-origin:left center}
+@keyframes unfold{from{opacity:0;transform:rotateY(-70deg) scale(.85)}to{opacity:1;transform:none}}
+.card.special{background:linear-gradient(160deg,var(--card),var(--gold2));border:2px solid var(--gold)}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--line);color:var(--wine)}
+.badge{display:block;margin:6px 0;font-family:'Playfair Display',Georgia,serif;color:var(--gold);font-weight:700;font-size:1.05rem}
+.card h2{font-family:'Playfair Display',Georgia,serif;color:var(--wine);margin:8px 0 12px;font-size:1.7rem;line-height:1.2}
+.media{border-radius:16px;overflow:hidden;margin:0 0 14px;background:linear-gradient(135deg,var(--bg2),var(--gold2));min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft)}
+.media img{width:100%;display:block;max-height:340px;object-fit:cover}
+.media span{padding:20px;font-size:.9rem}.media b{display:block;font-size:2.4rem}
+.msg{font-size:1.05rem;white-space:pre-line}
+.extra{margin-top:14px;padding:12px 14px;border-left:4px solid var(--rose);background:var(--bg1);border-radius:0 12px 12px 0;font-size:.95rem;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border-radius:99px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.off{background:var(--line);color:var(--soft);cursor:default}
+.player{display:block;width:100%;border:0;border-radius:14px;margin-top:14px}
+.x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--line);color:var(--wine);font-size:1.3rem;cursor:pointer}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:8px}
+.nav button{border:0;background:var(--line);color:var(--wine);border-radius:99px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav small{color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--wine);color:#fff;padding:10px 18px;border-radius:16px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:90%;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#prev{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px dashed var(--soft);
+  background:var(--card);color:var(--soft);opacity:.6;cursor:pointer;z-index:10}
+#prev{display:none}
+#prev:hover,#prev.on{opacity:1}
+#prev.on{background:var(--gold);color:#fff;border-style:solid}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="count"></div>
+  <div id="notice"></div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+
+<div id="ov" aria-hidden="true"><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+<div id="toast"></div>
+<button id="prev">Modo vista previa (probar todas las puertas)</button>
+
+<script>
+/* ============ PERSONALIZA AQUÍ ============ */
+const CONFIG = {
+  title: "Nuestro Calendario de Adviento",
+  subtitle: "Para vos, mi amor: una sorpresa por cada día hasta empezar el año juntos ♥"
+};
+
+/* Cada día: date (MM-DD), title, cat (foto | cancion | carta | plan | regalo),
+   msg (mensaje), img (URL o ruta de imagen, "" = placeholder),
+   audio (archivo local, ej. "musica/12-02.mp3": suena dentro de la página), song (link de YouTube/Spotify: se reproduce embebido) o songName ("Canción - Artista": crea una búsqueda en YouTube automática), extra (detalle extra). */
+const DAYS = [
+ {date:"12-01",title:"Nuestra primera foto juntos",cat:"foto",msg:"Todo empezó antes, pero esta es la primer foto formal nuestra, la guardo en mi corazónsiempre.\nGracias por quedarte.",img:"fotos/12-01.png",extra:"Cambiá la cara de odio cuando te doy besos je."},
+ {date:"12-02",title:"La canción que me recuerda a vos",cat:"cancion",msg:"Cada vez que suena, pienso en vos, y lo sabés.",audio:"musica/12-02.mp3",extra:"🎵 Yan Block, Panda Black – 444"},
+ {date:"12-03",title:"Tres cosas que amo de vos",cat:"carta",msg:"- Tu forma de ser\n- Tu forma de amar\n- Tu forma de expresar",extra:"Y hay muchas más, pero esas tres van primero."},
+ {date:"12-04",title:"Vale por una noche de películas",cat:"plan",msg:"Elegís la película, yo pongo pororó y mantitasss.",extra:"Condición: se vale abrazarse todo el tiempo y darnos besitos je."},
+ {date:"12-05",title:"El día que nos reímos sin parar",cat:"foto",msg:"Si pudiera guardar una tarde en una caja, sería esta.",img:"fotos/12-05.jpg",extra:"Pregunta: ¿de qué nos reíamos? No sé pero que linda juntada"},
+ {date:"12-06",title:"Trivia: ¿cuánto me conocés?",cat:"plan",msg:"Pregunta del día: ¿cuál es mi postre favorito en todo el mundo?",extra:"Si acertás, te debo un beso. Si fallás, también."},
+ {date:"12-07",title:"Lo que sentí cuando te conocí",cat:"carta",msg:"Los sentimientos que tuve al conocerte fueron muchos y se dispararon de forma incontrolable en poco tiempo. Pensé que te perdía pero sorprendentemente me diste bola, te amo jskdksj",img:"fotos/12-07.jpg",extra:"En la foto: de nuestras primeras cartas."},
+ {date:"12-08",title:"Para bailar en la cocina",cat:"cancion",msg:"Lograste que me guste BlackPink, esta es una canción que bailaría con vos en la cocina sin dudar jsksksk.",audio:"musica/12-08.mp3",extra:"🎵 BLACKPINK – As If It’s Your Last. Reto: bailarla entera sin reírse."},
+ {date:"12-09",title:"Vale por un desayuno en la cama",cat:"plan",msg:"Canjeable cualquier fin de semana. Por obvias razones no va a ser en tu cama pero de que te hago un desayuno, lo hago.",extra:"Avisame con un día de anticipación jsksksks"},
+ {date:"12-10",title:"Tu sonrisa favorita",cat:"foto",msg:"Esta foto es la prueba de que la felicidad existe y tiene tu cara, aunque no se note, te estabas riendo.",img:"fotos/12-10.jpg",extra:"Detalle: Es la única que conservé, no quise borrarla"},
+ {date:"12-11",title:"Mi promesa para 2027",cat:"carta",msg:"Mi promesa para 2027 es que te voy a convertir en la mujer más amada de todo el universo. Prometo estar con vos en las buenas y en las malas, siempre estaré presente y prometo nunca dejarte sola ❤️",extra:"Promesa sellada con un beso en la frente."},
+ {date:"12-12",title:"Vale por 15 minutos de masaje",cat:"plan",msg:"No hace falta tener celular, ni distracciones, simplemente tengo que tratar de sacarte todo el estrés que llevas encima.",extra:"Acumulable con el de más adelante."},
+ {date:"12-13",title:"Para cantar en el auto",cat:"cancion",msg:"Desafinar juntos es uno de mis planes favoritos, aunque no tenga auto je.",audio:"musica/12-13.mp3",extra:"🎵 Ñengo Flow – En Las Noches Frías. Quien se sepa mejor la letra elige la próxima."},
+ {date:"12-14",title:"Nuestro lugar favorito",cat:"foto",msg:"El lugar donde más tiempo pasamos además de la escuela",img:"fotos/12-14.jpg",extra:"Nuestra fotito especial del 4 de noviembre fué ahí❤️‍🩹"},
+ {date:"12-15",title:"Trivia: nuestra historia",cat:"plan",msg:"¿En qué fecha fue nuestra primera cita? Cuenta nuestra primer juntada. Respondé sin mirar el calendario.",extra:"Premio: muchos besitos dados por mí."},
+ {date:"12-16",title:"Gracias por…",cat:"carta",msg:"Amorcito, gracias por amarme tanto, por tratarme tan bien, por ser amable conmigo y por demostrarme que te importo día a día. Gracias por compartir esta partecita del año conmigo, y espero poder llenar el 2027 con muchos recuerdos nuestros. Gracias por ser vos.",extra:"Gracias mi niña, por darme esta oportunidad."},
+ {date:"12-17",title:"Chocolate caliente y mantas",cat:"plan",msg:"¿No te gusta la chocolatada? no me importa, vamos a preparar una juntos .",extra:"Extra: Tratemos de no quemar la cocina ahre."},
+ {date:"12-18",title:"Nuestro primer viaje juntos",cat:"plan",msg:"Todavía no viajamos, pero ya sé con quién quiero hacer el primero.\nPensá un lugar al que sueñes ir y lo planeamos juntos.",extra:"Tarea: decime tus 3 destinos soñados."},
+ {date:"12-19",title:"Para escuchar abrazados",cat:"cancion",msg:"Una canción lenta para quedarnos quietitos un rato.",audio:"musica/12-19.mp3",extra:"🎵 Khappa – Azul marino. Dura pocos minutos; el abrazo, lo que quieras."},
+ {date:"12-20",title:"Vos elegís el plan del finde",cat:"plan",msg:"Vale por un plan completo elegido por vos, sin discusión yo acepto.",extra:"Excepción: no vale elegir “dormir todo el día”. O sí, quizás te deje venir a mi casita a dormir."},
+ {date:"12-21",title:"Lo que admiro de vos",cat:"carta",msg:"Admiro tus ganas de siempre seguir, admiro tu determinación ante las situaciones difíciles, admiro tu aguante, admiro tus formas de demostrar amor, admiro tu personalidad tan bonita, admiro todo de vos, t adoro",extra:"Hoy es el día más corto del año; mi cariño sigue siendo largo."},
+ {date:"12-22",title:"Vale por una selfie torpe",cat:"plan",msg:"Hoy nos sacamos la selfie más torpe de la historia. Cuanto peor salga, mejor.",extra:"Después la guardamos para el próximo calendario."},
+ {date:"12-23",title:"Vale por una comida hecha por mí",cat:"plan",msg:"Menú sorpresa, , solo tengo que poner casa y vos solo llegás con hambre.",extra:"Nota: se aceptan críticas amables, sino lloro."},
+ {date:"12-24",title:"Deseo de Nochebuena",cat:"carta",msg:"Mi deseo en esta Nochebuena es poder seguir juntos por mucho tiempo y ser felices sin tantas peleas je. Deseo compartir muchísimos momentos juntos y deseo que seas víctima de todas mis muestras de amor, t amo",extra:"Mañana te espera algo especial."},
+ {date:"12-25",title:"Regalo Especial de Navidad",cat:"regalo",special:"Regalo Especial de Navidad",msg:"Feliz Navidad, amor.\nEste año el mejor regalo fue compartirlo con vos.",img:"",extra:"Tu regalo especial llega muy pronto, ya casi está listo. ❤️"},
+ {date:"12-26",title:"Canción después del 25",cat:"cancion",msg:"Pasó Navidad, hoy que es un día tranquilo, es para estooo.",audio:"musica/12-26.mp3",extra:"🎵 SALAS – Dímelo mami"},
+ {date:"12-27",title:"Mi foto favorita",cat:"foto",msg:"Si tuviera que quedarme con una sola imagen de este año, sería esta.",img:"fotos/12-27.jpg",extra:"¿Cuál sería la tuya? "},
+ {date:"12-28",title:"Paseo sin celular",cat:"plan",msg:"Vale por una caminata de una hora, solo vos, yo y algún chisme je",extra:"Helado al final, por supuesto."},
+ {date:"12-29",title:"Lo que quiero para el próximo año",cat:"carta",msg:"Pasar muchos momentos juntos, estar cerca, vivir pegados jsjdksjsj. Espero poder seguir abrazándote y besándote. Sos la mujer de mis sueños, te amo",extra:"Hacé vos tu propia lista y la comparamos."},
+ {date:"12-30",title:"Trivia final",cat:"plan",msg:"¿Cuál fue el primer lugar al que salimos juntos? Si acertás, abrazo, sino, abrazo.",extra:"Respuesta oficial: la que yo recuerde mejor."},
+ {date:"12-31",title:"Despedida del año",cat:"carta",msg:"Gracias, año por traerme hasta vos.\n Por un 2027 juntos mi niña .",extra:"A medianoche: Un beso🙏🙏"},
+ {date:"01-01",title:"Regalo Especial de Año Nuevo",cat:"regalo",special:"Regalo Especial de Año Nuevo",msg:"¡Feliz Año Nuevo, mi vida!\nEmpezamos un capítulo más y quiero escribirlo a tu lado.",img:"",extra:"Tu regalo de Año Nuevo está por llegar. ❤️"}
+];
+/* ============ FIN DE LA PERSONALIZACIÓN ============ */
+
+const ICONS={foto:"📸",cancion:"🎵",carta:"💌",plan:"🎟️",regalo:"🎁"};
+const NAMES={foto:"Foto",cancion:"Canción",carta:"Carta",plan:"Plan",regalo:"Regalo especial"};
+const $=id=>document.getElementById(id);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const baseYear=(()=>{const n=new Date();return n.getMonth()===0?n.getFullYear()-1:n.getFullYear()})();
+const dateOf=d=>{const[m,dd]=d.date.split("-").map(Number);return new Date(m===1?baseYear+1:baseYear,m-1,dd)};
+const KEY="adviento-abiertas-"+baseYear;
+let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+let preview=false,seen=new Set(),cur=-1;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...opened]))}catch(e){}};
+const unlocked=i=>preview||dateOf(DAYS[i])<=today();
+const isOpen=i=>opened.has(i)||(preview&&seen.has(i));
+const fmt=d=>d.toLocaleDateString("es",{day:"numeric",month:"long"});
+
+function render(){
+  $("title").textContent=CONFIG.title;$("subtitle").textContent=CONFIG.subtitle;
+  const total=DAYS.length,op=opened.size;
+  const ready=DAYS.filter((_,i)=>unlocked(i)&&!opened.has(i)).length;
+  $("count").textContent=op+" de "+total+" puertas abiertas";
+  $("fill").style.width=(op/total*100)+"%";
+  const n=$("notice");n.className="";
+  if(preview){n.textContent="👀 Modo vista previa: todo desbloqueado (no se guarda)";n.className="hot"}
+  else if(op===total){n.textContent="💖 ¡Abriste todas las puertas!"}
+  else if(ready>0){n.className="hot";n.textContent="✨ Tienes "+ready+(ready===1?" puerta lista":" puertas listas")+" para abrir"}
+  else if(today()<dateOf(DAYS[0])){n.textContent="🎄 Todo empieza el "+fmt(dateOf(DAYS[0]))}
+  else{n.textContent="🌙 Estás al día. Vuelve mañana para la siguiente sorpresa"}
+  $("grid").innerHTML="";
+  DAYS.forEach((d,i)=>{
+    const b=document.createElement("button");
+    const u=unlocked(i),o=isOpen(i);
+    b.className="door "+(o?"open":u?"ready":"locked")+(d.special?" special":"");
+    if(preview&&!o)b.className=b.className.replace("ready","ready");
+    const dt=dateOf(d);
+    b.innerHTML='<span class="num">'+dt.getDate()+'</span><span class="mon">'+dt.toLocaleDateString("es",{month:"short"}).replace(".","")+'</span><span class="ico">'+(o?ICONS[d.cat]:u?(d.special?"🎁":"🎀"):"🔒")+'</span>';
+    b.setAttribute("aria-label","Puerta del "+fmt(dt)+(o?", abierta":u?", lista para abrir":", bloqueada"));
+    b.onclick=()=>tap(i,b);
+    $("grid").appendChild(b);
+  });
+}
+
+function tap(i,el){
+  if(!unlocked(i)){
+    const diff=Math.round((dateOf(DAYS[i])-today())/864e5);
+    el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
+    toast("🔒 Esta puerta se abre el "+fmt(dateOf(DAYS[i]))+(diff===1?" (¡falta solo 1 día!)":" (faltan "+diff+" días)"));
+    return;
+  }
+  show(i);
+}
+
+function show(i){
+  cur=i;const d=DAYS[i];
+  if(preview)seen.add(i);else if(!opened.has(i)){opened.add(i);save()}
+  const list=DAYS.map((_,k)=>k).filter(unlocked),pos=list.indexOf(i);
+  const media=d.img?'<div class="media"><img src="'+esc(d.img)+'" alt="'+esc(d.title)+'" onerror="this.parentNode.innerHTML=\'<span><b>📷</b>No se pudo cargar la foto</span>\'"></div>'
+    :'<div class="media"><span><b>'+ICONS[d.cat]+'</b>'+(d.cat==="foto"?"Aquí irá nuestra foto 📷":"Para mi niña")+'</span></div>';
+  let song="";
+  if(d.audio)song='<audio class="player" controls preload="none" src="'+esc(d.audio)+'"></audio>';
+  else{
+    const em=d.song&&embedOf(d.song);
+    if(em)song='<iframe class="player" height="'+em.h+'" src="'+esc(em.src)+'" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>';
+    else{
+      const link=d.song||(d.songName?"https://www.youtube.com/results?search_query="+encodeURIComponent(d.songName):"");
+      song=link?'<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">▶ Escuchar'+(d.songName?": "+esc(d.songName):" canción")+'</a>'
+        :(d.cat==="cancion"?'<span class="btn off">♪ Aquí irá tu canción</span>':"");
+    }
+  }
+  $("card").className="card"+(d.special?" special":"");
+  $("card").innerHTML='<button class="x" aria-label="Cerrar">×</button>'
+   +'<span class="chip">'+ICONS[d.cat]+" "+NAMES[d.cat]+" · "+fmt(dateOf(d))+'</span>'
+   +(d.special?'<span class="badge">✨ '+esc(d.special)+' ✨</span>':"")
+   +'<h2>'+esc(d.title)+'</h2>'+media+'<div class="msg">'+esc(d.msg)+'</div>'
+   +(d.extra?'<div class="extra">'+esc(d.extra)+'</div>':"")+song
+   +'<div class="nav"><button id="pv"'+(pos<=0?" disabled":"")+'>← Anterior</button><small>'+(pos+1)+" / "+list.length+'</small><button id="nx"'+(pos>=list.length-1?" disabled":"")+'>Siguiente →</button></div>';
+  $("card").querySelector(".x").onclick=close;
+  $("pv").onclick=()=>show(list[pos-1]);$("nx").onclick=()=>show(list[pos+1]);
+  $("card").scrollTop=0;$("ov").classList.add("show");
+  render();
+}
+function embedOf(u){
+  let m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if(m)return{src:"https://www.youtube.com/embed/"+m[1]+"?rel=0",h:220};
+  m=u.match(/open\.spotify\.com\/(?:intl-\w+\/)?(track|album|playlist)\/(\w+)/);
+  if(m)return{src:"https://open.spotify.com/embed/"+m[1]+"/"+m[2],h:152};
+  return null}
+function close(){$("ov").classList.remove("show");$("card").innerHTML="";cur=-1}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),3200)}
+
+$("ov").onclick=e=>{if(e.target===$("ov"))close()};
+document.addEventListener("keydown",e=>{
+  if(cur<0)return;
+  if(e.key==="Escape")close();
+  if(e.key==="ArrowLeft"&&!$("pv").disabled)$("pv").click();
+  if(e.key==="ArrowRight"&&!$("nx").disabled)$("nx").click();
+});
+$("prev").onclick=()=>{preview=!preview;seen=new Set();$("prev").classList.toggle("on",preview);
+  $("prev").textContent=preview?"Salir del modo vista previa":"Modo vista previa (probar todas las puertas)";close();render()};
+if(location.hash==="#preview")$("prev").style.display="block";
+render();
+</script>
+</body>
+</html>
